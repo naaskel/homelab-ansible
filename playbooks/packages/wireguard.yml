@@ -10,6 +10,24 @@
         state: present
         update_cache: true
 
+    - name: Order wg-quick@wg0 after Docker
+      copy:
+        dest: /etc/systemd/system/wg-quick@wg0.service.d/after-docker.conf
+        owner: root
+        group: root
+        mode: "0644"
+        content: |
+          [Unit]
+          After=docker.service
+          Wants=docker.service
+      register: wg_dropin
+      notify: Restart WireGuard
+
+    - name: Reload systemd
+      systemd:
+        daemon_reload: true
+      when: wg_dropin.changed
+
     - name: Copy WireGuard files
       copy:
         src: "../../files/wireguard/{{ item.src }}"
