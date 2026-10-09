@@ -1,0 +1,45 @@
+- name: Setup Homepage
+  hosts: homelab
+  become: true
+  tags: services
+
+  vars:
+    homepage_dir: "/home/{{ ansible_user }}/ssd/homepage"
+
+  tasks:
+    - name: Create Homepage config directory
+      file:
+        path: "{{ homepage_dir }}/config"
+        state: directory
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: "0755"
+
+    - name: Copy compose file
+      template:
+        src: ../../templates/homepage/compose.yml.j2
+        dest: "{{ homepage_dir }}/compose.yml"
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: "0644"
+      notify: Restart Homepage
+
+    - name: Copy config files
+      copy:
+        src: ../../files/homepage/
+        dest: "{{ homepage_dir }}/config/"
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: "0644"
+      notify: Restart Homepage
+
+    - name: Start Homepage
+      community.docker.docker_compose_v2:
+        project_src: "{{ homepage_dir }}"
+        state: present
+
+  handlers:
+    - name: Restart Homepage
+      community.docker.docker_compose_v2:
+        project_src: "{{ homepage_dir }}"
+        state: restarted

@@ -1,0 +1,9 @@
+- glances:
+    url: http://glances:61208
+    href: http://glances.home
+    version: 4
+    cputemp: true
+    uptime: true
+    disk:
+      - /etc/hostname
+      - /glances/conf

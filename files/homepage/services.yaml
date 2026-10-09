@@ -1,0 +1,52 @@
+- Media:
+    - Jellyfin:
+        icon: jellyfin.png
+        href: http://jellyfin.home
+        server: pi
+        container: jellyfin
+
+- Files:
+    - Seafile:
+        icon: seafile.png
+        href: http://seafile.home
+        server: pi
+        container: seafile
+    - Paperless:
+        icon: paperless-ngx.png
+        href: http://paperless.home
+        server: pi
+        container: paperless
+    - Syncthing:
+        icon: syncthing.png
+        href: http://syncthing.home
+        server: pi
+        container: syncthing
+
+- Tools:
+    - Open WebUI:
+        icon: open-webui.png
+        href: http://webui.home
+        server: pi
+        container: open-webui
+    - ntfy:
+        icon: ntfy.png
+        href: http://ntfy.home
+        server: pi
+        container: ntfy
+
+- Network:
+    - AdGuard Home:
+        icon: adguard-home.png
+        href: http://adguard.home
+        server: pi
+        container: adguard
+    - Nginx Proxy Manager:
+        icon: nginx-proxy-manager.png
+        href: http://npm.home
+        server: pi
+        container: nginx-proxy-manager
+    - Glances:
+        icon: glances.png
+        href: http://glances.home
+        server: pi
+        container: glances
