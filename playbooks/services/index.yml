@@ -5,4 +5,5 @@
 - import_playbook: open-webui.yml
 - import_playbook: ntfy.yml
 - import_playbook: paperless.yml
+- import_playbook: syncthing.yml
 - import_playbook: nginx-proxy-manager.yml

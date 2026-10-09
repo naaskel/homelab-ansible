@@ -1,0 +1,15 @@
+services:
+  syncthing:
+    image: syncthing/syncthing:latest
+    container_name: syncthing
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - STGUIADDRESS=0.0.0.0:8005
+    volumes:
+      - /home/{{ ansible_user }}/ssd/syncthing/data:/var/syncthing
+    healthcheck:
+      test: curl -fkLsS -m 2 127.0.0.1:8005/rest/noauth/health | grep -o --color=never OK || exit 1
+      interval: 1m
+      timeout: 10s
+      retries: 3

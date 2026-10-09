@@ -1,0 +1,36 @@
+- name: Setup Syncthing
+  hosts: homelab
+  become: true
+  tags: services
+
+  vars:
+    syncthing_dir: "/home/{{ ansible_user }}/ssd/syncthing"
+
+  tasks:
+    - name: Create Syncthing directory
+      file:
+        path: "{{ syncthing_dir }}/data"
+        state: directory
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: "0755"
+
+    - name: Copy compose file
+      template:
+        src: ../../templates/syncthing/compose.yml.j2
+        dest: "{{ syncthing_dir }}/compose.yml"
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: "0644"
+      notify: Restart Syncthing
+
+    - name: Start Syncthing
+      community.docker.docker_compose_v2:
+        project_src: "{{ syncthing_dir }}"
+        state: present
+
+  handlers:
+    - name: Restart Syncthing
+      community.docker.docker_compose_v2:
+        project_src: "{{ syncthing_dir }}"
+        state: restarted
