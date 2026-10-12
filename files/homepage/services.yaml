@@ -33,6 +33,11 @@
         href: http://ntfy.home
         server: pi
         container: ntfy
+    - Gitea:
+        icon: gitea.png
+        href: http://gitea.home
+        server: pi
+        container: gitea
 
 - Network:
     - AdGuard Home:

@@ -1,0 +1,36 @@
+- name: Setup Gitea
+  hosts: homelab
+  become: true
+  tags: services
+
+  vars:
+    gitea_dir: "/home/{{ ansible_user }}/ssd/gitea"
+
+  tasks:
+    - name: Create Gitea directory
+      file:
+        path: "{{ gitea_dir }}/data"
+        state: directory
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: "0755"
+
+    - name: Copy compose file
+      template:
+        src: ../../templates/gitea/compose.yml.j2
+        dest: "{{ gitea_dir }}/compose.yml"
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: "0644"
+      notify: Restart Gitea
+
+    - name: Start Gitea
+      community.docker.docker_compose_v2:
+        project_src: "{{ gitea_dir }}"
+        state: present
+
+  handlers:
+    - name: Restart Gitea
+      community.docker.docker_compose_v2:
+        project_src: "{{ gitea_dir }}"
+        state: restarted
