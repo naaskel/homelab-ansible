@@ -5,10 +5,13 @@ services:
     restart: unless-stopped
     ports:
       - "8006:3000/tcp"
+      - "2222:22/tcp"
     environment:
       - USER_UID=1000
       - USER_GID=1000
       - GITEA__server__ROOT_URL=http://gitea.home/
+      - GITEA__server__SSH_DOMAIN=gitea.home
+      - GITEA__server__SSH_PORT=2222
     volumes:
       - /home/{{ ansible_user }}/ssd/gitea/data:/data
     networks:
