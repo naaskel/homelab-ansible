@@ -1,11 +1,23 @@
-- import_playbook: adguard.yml
-- import_playbook: glances.yml
-- import_playbook: jellyfin.yml
-- import_playbook: seafile.yml
-- import_playbook: open-webui.yml
-- import_playbook: ntfy.yml
-- import_playbook: paperless.yml
-- import_playbook: syncthing.yml
-- import_playbook: gitea.yml
-- import_playbook: nginx-proxy-manager.yml
-- import_playbook: homepage.yml
+---
+- name: AdGuard Home
+  import_playbook: adguard.yml
+- name: Glances
+  import_playbook: glances.yml
+- name: Jellyfin
+  import_playbook: jellyfin.yml
+- name: Seafile
+  import_playbook: seafile.yml
+- name: Open WebUI
+  import_playbook: open-webui.yml
+- name: Ntfy
+  import_playbook: ntfy.yml
+- name: Paperless
+  import_playbook: paperless.yml
+- name: Syncthing
+  import_playbook: syncthing.yml
+- name: Gitea
+  import_playbook: gitea.yml
+- name: Nginx Proxy Manager
+  import_playbook: nginx-proxy-manager.yml
+- name: Homepage
+  import_playbook: homepage.yml

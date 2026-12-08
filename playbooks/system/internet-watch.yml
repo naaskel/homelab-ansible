@@ -1,3 +1,4 @@
+---
 - name: Setup internet watchdog
   hosts: homelab
   become: true
@@ -5,8 +6,8 @@
 
   tasks:
     - name: Copy internet-watch script
-      copy:
-        src: ../../files/ntfy/internet-watch.sh
+      ansible.builtin.copy:
+        src: ntfy/internet-watch.sh
         dest: /usr/local/bin/internet-watch.sh
         owner: root
         group: root
@@ -14,8 +15,8 @@
       notify: Restart internet-watch
 
     - name: Install systemd unit
-      copy:
-        src: ../../files/ntfy/internet-watch.service
+      ansible.builtin.copy:
+        src: ntfy/internet-watch.service
         dest: /etc/systemd/system/internet-watch.service
         owner: root
         group: root
@@ -25,17 +26,17 @@
         - Restart internet-watch
 
     - name: Enable and start internet-watch
-      systemd:
+      ansible.builtin.systemd:
         name: internet-watch.service
         enabled: true
         state: started
 
   handlers:
     - name: Reload systemd
-      systemd:
+      ansible.builtin.systemd:
         daemon_reload: true
 
     - name: Restart internet-watch
-      systemd:
+      ansible.builtin.systemd:
         name: internet-watch.service
         state: restarted

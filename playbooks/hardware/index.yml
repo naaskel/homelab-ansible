@@ -1,1 +1,3 @@
-- import_playbook: ssd.yml
+---
+- name: SSD
+  import_playbook: ssd.yml

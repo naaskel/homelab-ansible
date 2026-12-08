@@ -1,3 +1,4 @@
+---
 - name: Setup Gitea
   hosts: homelab
   become: true
@@ -8,7 +9,7 @@
 
   tasks:
     - name: Create Gitea directory
-      file:
+      ansible.builtin.file:
         path: "{{ gitea_dir }}/data"
         state: directory
         owner: "{{ ansible_user }}"
@@ -16,8 +17,8 @@
         mode: "0755"
 
     - name: Copy compose file
-      template:
-        src: ../../templates/gitea/compose.yml.j2
+      ansible.builtin.template:
+        src: gitea/compose.yml.j2
         dest: "{{ gitea_dir }}/compose.yml"
         owner: "{{ ansible_user }}"
         group: "{{ ansible_user }}"

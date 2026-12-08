@@ -1,3 +1,7 @@
-- import_playbook: update.yml
-- import_playbook: ssh.yml
-- import_playbook: internet-watch.yml
+---
+- name: System update
+  import_playbook: update.yml
+- name: SSH
+  import_playbook: ssh.yml
+- name: Internet watch
+  import_playbook: internet-watch.yml

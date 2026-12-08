@@ -1,3 +1,4 @@
+---
 - name: Setup AdGuard Home
   hosts: homelab
   become: true
@@ -8,7 +9,7 @@
 
   tasks:
     - name: Create AdGuard directories
-      file:
+      ansible.builtin.file:
         path: "{{ adguard_dir }}/{{ item }}"
         state: directory
         owner: "{{ ansible_user }}"
@@ -19,8 +20,8 @@
         - conf
 
     - name: Copy compose file
-      template:
-        src: ../../templates/adguard/compose.yml.j2
+      ansible.builtin.template:
+        src: adguard/compose.yml.j2
         dest: "{{ adguard_dir }}/compose.yml"
         owner: "{{ ansible_user }}"
         group: "{{ ansible_user }}"

@@ -1,3 +1,4 @@
+---
 - name: Setup Jellyfin
   hosts: homelab
   become: true
@@ -8,7 +9,7 @@
 
   tasks:
     - name: Create Jellyfin directories
-      file:
+      ansible.builtin.file:
         path: "{{ jellyfin_dir }}/{{ item }}"
         state: directory
         owner: "{{ ansible_user }}"
@@ -20,8 +21,8 @@
         - media
 
     - name: Copy compose file
-      template:
-        src: ../../templates/jellyfin/compose.yml.j2
+      ansible.builtin.template:
+        src: jellyfin/compose.yml.j2
         dest: "{{ jellyfin_dir }}/compose.yml"
         owner: "{{ ansible_user }}"
         group: "{{ ansible_user }}"

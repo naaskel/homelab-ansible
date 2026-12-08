@@ -1,3 +1,4 @@
+---
 - name: Setup Homepage
   hosts: homelab
   become: true
@@ -8,7 +9,7 @@
 
   tasks:
     - name: Create Homepage config directory
-      file:
+      ansible.builtin.file:
         path: "{{ homepage_dir }}/config"
         state: directory
         owner: "{{ ansible_user }}"
@@ -16,8 +17,8 @@
         mode: "0755"
 
     - name: Copy compose file
-      template:
-        src: ../../templates/homepage/compose.yml.j2
+      ansible.builtin.template:
+        src: homepage/compose.yml.j2
         dest: "{{ homepage_dir }}/compose.yml"
         owner: "{{ ansible_user }}"
         group: "{{ ansible_user }}"
@@ -25,8 +26,8 @@
       notify: Restart Homepage
 
     - name: Copy config files
-      copy:
-        src: ../../files/homepage/
+      ansible.builtin.copy:
+        src: homepage/
         dest: "{{ homepage_dir }}/config/"
         owner: "{{ ansible_user }}"
         group: "{{ ansible_user }}"

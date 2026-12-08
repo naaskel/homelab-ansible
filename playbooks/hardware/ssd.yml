@@ -1,3 +1,4 @@
+---
 - name: Mount external SSD
   hosts: homelab
   become: true
@@ -9,7 +10,7 @@
 
   tasks:
     - name: Create mount point
-      file:
+      ansible.builtin.file:
         path: "{{ ssd_mount_point }}"
         state: directory
         owner: "{{ ansible_user }}"
@@ -17,7 +18,7 @@
         mode: "0755"
 
     - name: Mount SSD via fstab
-      mount:
+      ansible.posix.mount:
         path: "{{ ssd_mount_point }}"
         src: "UUID={{ ssd_uuid }}"
         fstype: ext4

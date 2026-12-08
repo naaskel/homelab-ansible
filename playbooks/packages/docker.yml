@@ -1,3 +1,4 @@
+---
 - name: Setup Docker
   hosts: homelab
   become: true

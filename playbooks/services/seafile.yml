@@ -1,3 +1,4 @@
+---
 - name: Setup Seafile
   hosts: homelab
   become: true
@@ -8,7 +9,7 @@
 
   tasks:
     - name: Create Seafile directories
-      file:
+      ansible.builtin.file:
         path: "{{ seafile_dir }}/{{ item }}"
         state: directory
         owner: "{{ ansible_user }}"
@@ -19,16 +20,16 @@
         - data/seafile-mysql/db
 
     - name: Copy .env file
-      copy:
-        src: ../../files/seafile/.env
+      ansible.builtin.copy:
+        src: seafile/.env
         dest: "{{ seafile_dir }}/.env"
         owner: "{{ ansible_user }}"
         group: "{{ ansible_user }}"
         mode: "0600"
 
     - name: Copy compose file
-      template:
-        src: ../../templates/seafile/seafile-server.yml.j2
+      ansible.builtin.template:
+        src: seafile/seafile-server.yml.j2
         dest: "{{ seafile_dir }}/seafile-server.yml"
         owner: "{{ ansible_user }}"
         group: "{{ ansible_user }}"

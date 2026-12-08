@@ -1,3 +1,4 @@
+---
 - name: Setup Nginx Proxy Manager
   hosts: homelab
   become: true
@@ -8,7 +9,7 @@
 
   tasks:
     - name: Create Nginx Proxy Manager directories
-      file:
+      ansible.builtin.file:
         path: "{{ npm_dir }}/{{ item }}"
         state: directory
         owner: "{{ ansible_user }}"
@@ -19,8 +20,8 @@
         - letsencrypt
 
     - name: Copy compose file
-      template:
-        src: ../../templates/nginx-proxy-manager/compose.yml.j2
+      ansible.builtin.template:
+        src: nginx-proxy-manager/compose.yml.j2
         dest: "{{ npm_dir }}/compose.yml"
         owner: "{{ ansible_user }}"
         group: "{{ ansible_user }}"

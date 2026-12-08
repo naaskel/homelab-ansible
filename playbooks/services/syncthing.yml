@@ -1,3 +1,4 @@
+---
 - name: Setup Syncthing
   hosts: homelab
   become: true
@@ -8,7 +9,7 @@
 
   tasks:
     - name: Create Syncthing directory
-      file:
+      ansible.builtin.file:
         path: "{{ syncthing_dir }}/data"
         state: directory
         owner: "{{ ansible_user }}"
@@ -16,8 +17,8 @@
         mode: "0755"
 
     - name: Copy compose file
-      template:
-        src: ../../templates/syncthing/compose.yml.j2
+      ansible.builtin.template:
+        src: syncthing/compose.yml.j2
         dest: "{{ syncthing_dir }}/compose.yml"
         owner: "{{ ansible_user }}"
         group: "{{ ansible_user }}"

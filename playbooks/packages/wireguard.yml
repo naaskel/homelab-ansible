@@ -1,3 +1,4 @@
+---
 - name: Setup WireGuard
   hosts: homelab
   become: true
@@ -5,13 +6,13 @@
 
   tasks:
     - name: Install WireGuard
-      apt:
+      ansible.builtin.apt:
         name: wireguard
         state: present
         update_cache: true
 
     - name: Order wg-quick@wg0 after Docker
-      copy:
+      ansible.builtin.copy:
         dest: /etc/systemd/system/wg-quick@wg0.service.d/after-docker.conf
         owner: root
         group: root
@@ -20,34 +21,29 @@
           [Unit]
           After=docker.service
           Wants=docker.service
-      register: wg_dropin
       notify: Restart WireGuard
 
-    - name: Reload systemd
-      systemd:
-        daemon_reload: true
-      when: wg_dropin.changed
-
     - name: Copy WireGuard files
-      copy:
-        src: "../../files/wireguard/{{ item.src }}"
+      ansible.builtin.copy:
+        src: "wireguard/{{ item.src }}"
         dest: "/etc/wireguard/{{ item.src }}"
         owner: root
         group: root
         mode: "{{ item.mode }}"
       loop:
-        - { src: wg0.conf,           mode: '0600' }
-        - { src: wg0-firewall.sh,    mode: '0700' }
+        - { src: wg0.conf, mode: "0600" }
+        - { src: wg0-firewall.sh, mode: "0700" }
       notify: Restart WireGuard
 
     - name: Enable and start WireGuard
-      service:
+      ansible.builtin.service:
         name: wg-quick@wg0
         state: started
         enabled: true
 
   handlers:
     - name: Restart WireGuard
-      service:
+      ansible.builtin.systemd:
         name: wg-quick@wg0
         state: restarted
+        daemon_reload: true

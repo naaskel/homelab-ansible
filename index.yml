@@ -1,4 +1,9 @@
-- import_playbook: playbooks/hardware/index.yml
-- import_playbook: playbooks/system/index.yml
-- import_playbook: playbooks/packages/index.yml
-- import_playbook: playbooks/services/index.yml
+---
+- name: Hardware
+  import_playbook: playbooks/hardware/index.yml
+- name: System
+  import_playbook: playbooks/system/index.yml
+- name: Packages
+  import_playbook: playbooks/packages/index.yml
+- name: Services
+  import_playbook: playbooks/services/index.yml

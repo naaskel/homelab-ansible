@@ -1,3 +1,4 @@
+---
 - name: Harden SSH
   hosts: homelab
   become: true
@@ -5,7 +6,7 @@
 
   tasks:
     - name: Write SSH hardening drop-in
-      copy:
+      ansible.builtin.copy:
         dest: /etc/ssh/sshd_config.d/00-hardening.conf
         owner: root
         group: root
@@ -18,6 +19,6 @@
 
   handlers:
     - name: Restart SSH
-      service:
+      ansible.builtin.service:
         name: ssh
         state: restarted
