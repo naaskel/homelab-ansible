@@ -39,6 +39,11 @@
         href: http://gitea.home
         server: pi
         container: gitea
+    - SearXNG:
+        icon: si-searxng.png
+        href: http://searxng.home
+        server: pi
+        container: searxng
 
 - Network:
     - AdGuard Home:

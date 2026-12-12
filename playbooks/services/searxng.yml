@@ -1,0 +1,57 @@
+---
+- name: Setup SearXNG
+  hosts: homelab
+  become: true
+  tags: services
+
+  vars:
+    searxng_dir: "/home/{{ ansible_user }}/ssd/searxng"
+
+  tasks:
+    - name: Create SearXNG directory
+      ansible.builtin.file:
+        path: "{{ searxng_dir }}/config"
+        state: directory
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: "0755"
+
+    - name: Check if SearXNG settings exist
+      ansible.builtin.stat:
+        path: "{{ searxng_dir }}/config/settings.yml"
+      register: searxng_settings
+
+    - name: Generate SearXNG secret key
+      ansible.builtin.set_fact:
+        searxng_secret_key: "{{ lookup('password', '/dev/null chars=ascii_letters,digits length=64') }}"
+      when: not searxng_settings.stat.exists
+
+    - name: Copy settings file
+      ansible.builtin.template:
+        src: searxng/settings.yml.j2
+        dest: "{{ searxng_dir }}/config/settings.yml"
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: "0640"
+      when: not searxng_settings.stat.exists
+      notify: Restart SearXNG
+
+    - name: Copy compose file
+      ansible.builtin.template:
+        src: searxng/compose.yml.j2
+        dest: "{{ searxng_dir }}/compose.yml"
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: "0644"
+      notify: Restart SearXNG
+
+    - name: Start SearXNG
+      community.docker.docker_compose_v2:
+        project_src: "{{ searxng_dir }}"
+        state: present
+
+  handlers:
+    - name: Restart SearXNG
+      community.docker.docker_compose_v2:
+        project_src: "{{ searxng_dir }}"
+        state: restarted
