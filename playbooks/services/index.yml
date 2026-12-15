@@ -7,10 +7,6 @@
   import_playbook: jellyfin.yml
 - name: Seafile
   import_playbook: seafile.yml
-- name: Open WebUI
-  import_playbook: open-webui.yml
-- name: Ntfy
-  import_playbook: ntfy.yml
 - name: Paperless
   import_playbook: paperless.yml
 - name: Syncthing
