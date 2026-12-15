@@ -24,16 +24,6 @@
         container: syncthing
 
 - Tools:
-    - Open WebUI:
-        icon: open-webui.png
-        href: http://webui.home
-        server: pi
-        container: open-webui
-    - ntfy:
-        icon: ntfy.png
-        href: http://ntfy.home
-        server: pi
-        container: ntfy
     - Gitea:
         icon: gitea.png
         href: http://gitea.home
