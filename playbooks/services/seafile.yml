@@ -18,6 +18,7 @@
       loop:
         - data/seafile-data
         - data/seafile-mysql/db
+        - data/seadoc-data
 
     - name: Copy .env file
       ansible.builtin.copy:
