@@ -5,7 +5,6 @@
 
 home.home {
 	handle /homelab.crt {
-		# The CA private key is in the same folder, so always return only root.crt
 		root * /data/caddy/pki/authorities/local
 		rewrite * /root.crt
 		header Content-Type application/x-x509-ca-cert
