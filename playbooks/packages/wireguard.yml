@@ -11,6 +11,14 @@
         state: present
         update_cache: true
 
+    - name: Create WireGuard drop-in directory
+      ansible.builtin.file:
+        path: /etc/systemd/system/wg-quick@wg0.service.d
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
     - name: Order wg-quick@wg0 after Docker
       ansible.builtin.copy:
         dest: /etc/systemd/system/wg-quick@wg0.service.d/after-docker.conf
