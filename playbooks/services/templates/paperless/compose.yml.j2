@@ -50,6 +50,9 @@ services:
       PAPERLESS_OCR_LANGUAGE: eng+pol
       PAPERLESS_OCR_LANGUAGES: pol
       PAPERLESS_OCR_SKIP_ARCHIVE_FILE: with_text
+      PAPERLESS_TIKA_ENABLED: 1
+      PAPERLESS_TIKA_ENDPOINT: http://tika:9998
+      PAPERLESS_TIKA_GOTENBERG_ENDPOINT: http://gotenberg:3000
       USERMAP_UID: 1000
       USERMAP_GID: 1000
     depends_on:
@@ -57,9 +60,31 @@ services:
         condition: service_healthy
       broker:
         condition: service_started
+      gotenberg:
+        condition: service_started
+      tika:
+        condition: service_started
     networks:
       - paperless-net
       - homelab
+
+  gotenberg:
+    image: gotenberg/gotenberg:8.38
+    container_name: paperless-gotenberg
+    restart: unless-stopped
+    command:
+      - "gotenberg"
+      - "--chromium-disable-javascript=true"
+      - "--chromium-allow-list=^file:///tmp/.*"
+    networks:
+      - paperless-net
+
+  tika:
+    image: apache/tika:3.3.1.0
+    container_name: paperless-tika
+    restart: unless-stopped
+    networks:
+      - paperless-net
 
 networks:
   paperless-net:
