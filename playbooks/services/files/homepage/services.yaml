@@ -2,52 +2,53 @@
 - Media:
     - Jellyfin:
         icon: jellyfin.png
-        href: http://jellyfin.home
+        href: https://jellyfin.home
         server: pi
         container: jellyfin
 
 - Files:
     - Seafile:
         icon: seafile.png
-        href: http://seafile.home
+        href: https://seafile.home
         server: pi
         container: seafile
     - Paperless:
         icon: paperless-ngx.png
-        href: http://paperless.home
+        href: https://paperless.home
         server: pi
         container: paperless
     - Syncthing:
         icon: syncthing.png
-        href: http://syncthing.home
+        href: https://syncthing.home
         server: pi
         container: syncthing
 
 - Tools:
     - Gitea:
         icon: gitea.png
-        href: http://gitea.home
+        href: https://gitea.home
         server: pi
         container: gitea
     - SearXNG:
         icon: si-searxng.png
-        href: http://searxng.home
+        href: https://searxng.home
         server: pi
         container: searxng
 
 - Network:
     - AdGuard Home:
         icon: adguard-home.png
-        href: http://adguard.home
+        href: https://adguard.home
         server: pi
         container: adguard
-    - Nginx Proxy Manager:
-        icon: nginx-proxy-manager.png
-        href: http://npm.home
+    - Home certificate:
+        icon: mdi-certificate
+        href: https://home.home/homelab.crt
+        description: Install once on each device
         server: pi
-        container: nginx-proxy-manager
+        container: caddy
     - Glances:
         icon: glances.png
-        href: http://glances.home
+        href: https://glances.home
         server: pi
         container: glances

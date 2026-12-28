@@ -13,8 +13,8 @@
   import_playbook: syncthing.yml
 - name: Gitea
   import_playbook: gitea.yml
-- name: Nginx Proxy Manager
-  import_playbook: nginx-proxy-manager.yml
+- name: Caddy
+  import_playbook: caddy.yml
 - name: Homepage
   import_playbook: homepage.yml
 - name: SearXNG

@@ -1,0 +1,50 @@
+---
+- name: Setup Caddy
+  hosts: homelab
+  become: true
+  tags: services
+
+  vars:
+    caddy_dir: "/home/{{ ansible_user }}/ssd/caddy"
+
+  tasks:
+    - name: Create Caddy directories
+      ansible.builtin.file:
+        path: "{{ caddy_dir }}/{{ item }}"
+        state: directory
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: "0755"
+      loop:
+        - conf
+        - data
+        - config
+
+    - name: Copy Caddyfile
+      ansible.builtin.template:
+        src: caddy/Caddyfile.j2
+        dest: "{{ caddy_dir }}/conf/Caddyfile"
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: "0644"
+      notify: Restart Caddy
+
+    - name: Copy compose file
+      ansible.builtin.template:
+        src: caddy/compose.yml.j2
+        dest: "{{ caddy_dir }}/compose.yml"
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: "0644"
+      notify: Restart Caddy
+
+    - name: Start Caddy
+      community.docker.docker_compose_v2:
+        project_src: "{{ caddy_dir }}"
+        state: present
+
+  handlers:
+    - name: Restart Caddy
+      community.docker.docker_compose_v2:
+        project_src: "{{ caddy_dir }}"
+        state: restarted

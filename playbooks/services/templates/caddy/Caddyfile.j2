@@ -1,0 +1,49 @@
+{
+	local_certs
+	skip_install_trust
+}
+
+home.home {
+	handle /homelab.crt {
+		root * /data/caddy/pki/authorities/local
+		rewrite * /root.crt
+		header Content-Type application/x-x509-ca-cert
+		file_server
+	}
+
+	handle {
+		reverse_proxy homepage:3000
+	}
+}
+
+jellyfin.home {
+	reverse_proxy jellyfin:8096
+}
+
+seafile.home {
+	reverse_proxy seafile:80
+}
+
+paperless.home {
+	reverse_proxy paperless:8000
+}
+
+syncthing.home {
+	reverse_proxy {{ ansible_host }}:8005
+}
+
+gitea.home {
+	reverse_proxy gitea:3000
+}
+
+searxng.home {
+	reverse_proxy searxng:8080
+}
+
+adguard.home {
+	reverse_proxy adguard:3001
+}
+
+glances.home {
+	reverse_proxy glances:61208
+}
