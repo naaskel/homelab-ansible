@@ -3,6 +3,27 @@
   hosts: homelab
   become: true
   tags: packages
+
+  pre_tasks:
+    - name: Create Docker drop-in directory
+      ansible.builtin.file:
+        path: /etc/systemd/system/docker.service.d
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Start Docker only once the SSD is mounted
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/docker.service.d/require-ssd.conf
+        owner: root
+        group: root
+        mode: "0644"
+        content: |
+          [Unit]
+          RequiresMountsFor=/home/{{ ansible_user }}/ssd
+      notify: Reload systemd
+
   roles:
     - role: geerlingguy.docker
       vars:
@@ -14,3 +35,8 @@
       community.docker.docker_network:
         name: homelab
         state: present
+
+  handlers:
+    - name: Reload systemd
+      ansible.builtin.systemd:
+        daemon_reload: true
