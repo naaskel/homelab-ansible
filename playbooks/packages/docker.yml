@@ -13,8 +13,6 @@
         group: root
         mode: "0755"
 
-    # The SSD is mounted with nofail, so boot does not wait for it. Without this,
-    # containers can start on empty directories on the boot disk.
     - name: Start Docker only once the SSD is mounted
       ansible.builtin.copy:
         dest: /etc/systemd/system/docker.service.d/require-ssd.conf
