@@ -5,6 +5,8 @@
   import_playbook: glances.yml
 - name: Jellyfin
   import_playbook: jellyfin.yml
+- name: Caddy
+  import_playbook: caddy.yml
 - name: Seafile
   import_playbook: seafile.yml
 - name: Paperless
@@ -13,8 +15,6 @@
   import_playbook: syncthing.yml
 - name: Gitea
   import_playbook: gitea.yml
-- name: Caddy
-  import_playbook: caddy.yml
 - name: Homepage
   import_playbook: homepage.yml
 - name: SearXNG
