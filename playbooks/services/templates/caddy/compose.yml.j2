@@ -12,7 +12,9 @@ services:
       - /home/{{ ansible_user }}/ssd/caddy/data:/data
       - /home/{{ ansible_user }}/ssd/caddy/config:/config
     networks:
-      - homelab
+      homelab:
+        aliases:
+          - seafile.home
 
 networks:
   homelab:

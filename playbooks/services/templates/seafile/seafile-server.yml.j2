@@ -94,6 +94,12 @@ services:
     restart: unless-stopped
     volumes:
       - ${SEADOC_VOLUME:-/opt/seadoc-data}:/shared
+      - type: bind
+        source: /home/{{ ansible_user }}/ssd/caddy/data/caddy/pki/authorities/local/root.crt
+        target: /caddy-root.crt
+        read_only: true
+        bind:
+          create_host_path: false
     environment:
       - DB_HOST=${SEAFILE_MYSQL_DB_HOST:-db}
       - DB_PORT=${SEAFILE_MYSQL_DB_PORT:-3306}
@@ -104,6 +110,8 @@ services:
       - JWT_PRIVATE_KEY=${JWT_PRIVATE_KEY:?Variable is not set or empty}
       - NON_ROOT=${NON_ROOT:-false}
       - SEAHUB_SERVICE_URL=http://seafile
+      - NODE_EXTRA_CA_CERTS=/caddy-root.crt
+      - REQUESTS_CA_BUNDLE=/caddy-root.crt
     depends_on:
       db:
         condition: service_healthy
