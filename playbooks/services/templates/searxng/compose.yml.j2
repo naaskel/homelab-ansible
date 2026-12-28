@@ -9,7 +9,7 @@ services:
       - /home/{{ ansible_user }}/ssd/searxng/config:/etc/searxng:rw
     environment:
       - TZ=Etc/UTC
-      - SEARXNG_BASE_URL=http://searxng.home/
+      - SEARXNG_BASE_URL=https://searxng.home/
     networks:
       - homelab
 

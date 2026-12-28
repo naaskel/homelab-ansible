@@ -1,7 +1,7 @@
 ---
 - glances:
     url: http://glances:61208
-    href: http://glances.home
+    href: https://glances.home
     version: 4
     cputemp: true
     uptime: true

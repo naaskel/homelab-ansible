@@ -1,0 +1,20 @@
+services:
+  caddy:
+    image: caddy:latest
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80/tcp"
+      - "443:443/tcp"
+      - "443:443/udp"
+    volumes:
+      - /home/{{ ansible_user }}/ssd/caddy/conf:/etc/caddy:ro
+      # Holds the CA private key: never share it. If it is lost, every device needs the new certificate
+      - /home/{{ ansible_user }}/ssd/caddy/data:/data
+      - /home/{{ ansible_user }}/ssd/caddy/config:/config
+    networks:
+      - homelab
+
+networks:
+  homelab:
+    external: true
