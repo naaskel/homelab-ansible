@@ -21,7 +21,17 @@ jellyfin.home {
 }
 
 seafile.home {
-	reverse_proxy seafile:80
+	handle_path /sdoc-server/* {
+		reverse_proxy seadoc:80
+	}
+
+	handle /socket.io/* {
+		reverse_proxy seadoc:80
+	}
+
+	handle {
+		reverse_proxy seafile:80
+	}
 }
 
 paperless.home {
