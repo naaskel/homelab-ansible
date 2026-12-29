@@ -12,6 +12,8 @@ services:
       - GITEA__server__ROOT_URL=https://gitea.home/
       - GITEA__server__SSH_DOMAIN=gitea.home
       - GITEA__server__SSH_PORT=2222
+      - GITEA__service__DISABLE_REGISTRATION=true
+      - GITEA__service__REQUIRE_SIGNIN_VIEW=true
     volumes:
       - /home/{{ ansible_user }}/ssd/gitea/data:/data
     networks:

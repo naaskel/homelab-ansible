@@ -1,5 +1,7 @@
 ---
 - name: System update
   import_playbook: update.yml
+- name: Locale
+  import_playbook: locale.yml
 - name: SSH
   import_playbook: ssh.yml
