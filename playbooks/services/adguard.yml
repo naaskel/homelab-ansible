@@ -19,6 +19,16 @@
         - work
         - conf
 
+    - name: Copy AdGuard config if missing
+      ansible.builtin.copy:
+        src: adguard/AdGuardHome.yaml
+        dest: "{{ adguard_dir }}/conf/AdGuardHome.yaml"
+        owner: root
+        group: root
+        mode: "0600"
+        force: false
+      notify: Restart AdGuard
+
     - name: Copy compose file
       ansible.builtin.template:
         src: adguard/compose.yml.j2
