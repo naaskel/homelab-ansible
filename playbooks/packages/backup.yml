@@ -1,0 +1,33 @@
+---
+- name: Setup backup tools
+  hosts: homelab
+  become: true
+  tags: packages
+
+  tasks:
+    - name: Install restic
+      ansible.builtin.apt:
+        name: restic
+        state: present
+        update_cache: true
+
+    - name: Install rclone
+      ansible.builtin.apt:
+        deb: https://downloads.rclone.org/rclone-current-linux-arm64.deb
+
+    - name: Create rclone config directory
+      ansible.builtin.file:
+        path: "/home/{{ ansible_user }}/.config/rclone"
+        state: directory
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: "0700"
+
+    - name: Copy rclone config
+      ansible.builtin.copy:
+        src: rclone/rclone.conf
+        dest: "/home/{{ ansible_user }}/.config/rclone/rclone.conf"
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: "0600"
+        force: false

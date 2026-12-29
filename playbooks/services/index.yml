@@ -19,3 +19,5 @@
   import_playbook: homepage.yml
 - name: SearXNG
   import_playbook: searxng.yml
+- name: Backup
+  import_playbook: backup.yml

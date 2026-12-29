@@ -1,0 +1,147 @@
+---
+- name: Setup backups
+  hosts: homelab
+  become: true
+  tags: services
+
+  vars:
+    backup_dir: "/home/{{ ansible_user }}/ssd/backup"
+    backup_local_repo: "/home/{{ ansible_user }}/ssd/syncthing/data/backup/restic"
+    backup_cloud_repo: rclone:gdrive:homelab-restic
+    backup_syncthing_url: http://127.0.0.1:8005/rest/config/folders/backup
+    backup_syncthing_headers:
+      X-API-Key: "{{ backup_syncthing_config.content | b64decode | regex_search('<apikey>(.+)</apikey>', '\\1') | first }}"
+
+  tasks:
+    - name: Create backup directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: "0755"
+      loop:
+        - "{{ backup_dir }}"
+        - "{{ backup_local_repo | dirname }}"
+
+    - name: Copy .env file
+      ansible.builtin.copy:
+        src: backup/.env
+        dest: "{{ backup_dir }}/.env"
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: "0600"
+
+    - name: Copy backup script
+      ansible.builtin.copy:
+        src: backup/backup.sh
+        dest: "{{ backup_dir }}/backup.sh"
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: "0755"
+
+    - name: Create restic repo on the SSD
+      ansible.builtin.shell:
+        cmd: set -a && . ./.env && restic init -r {{ backup_local_repo }}
+        chdir: "{{ backup_dir }}"
+        creates: "{{ backup_local_repo }}/config"
+      become: false
+
+    - name: Look for restic repo in Google Drive
+      ansible.builtin.shell:
+        cmd: set -a && . ./.env && restic cat config -r {{ backup_cloud_repo }}
+        chdir: "{{ backup_dir }}"
+      become: false
+      register: backup_cloud_check
+      changed_when: false
+      failed_when: backup_cloud_check.rc not in [0, 10]
+
+    - name: Create restic repo in Google Drive
+      ansible.builtin.shell:
+        cmd: >-
+          set -a && . ./.env && RESTIC_FROM_PASSWORD=$RESTIC_PASSWORD
+          restic init -r {{ backup_cloud_repo }} --from-repo {{ backup_local_repo }} --copy-chunker-params
+        chdir: "{{ backup_dir }}"
+      become: false
+      when: backup_cloud_check.rc == 10
+      changed_when: true
+
+    - name: Create Syncthing ignore file
+      ansible.builtin.copy:
+        dest: "{{ backup_local_repo | dirname }}/.stignore"
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: "0644"
+        content: |
+          /restic/locks
+
+    - name: Read Syncthing config
+      ansible.builtin.slurp:
+        src: "/home/{{ ansible_user }}/ssd/syncthing/data/config/config.xml"
+      register: backup_syncthing_config
+
+    - name: Look for backup folder in Syncthing
+      ansible.builtin.uri:
+        url: "{{ backup_syncthing_url }}"
+        headers: "{{ backup_syncthing_headers }}"
+        status_code: [200, 404]
+      register: backup_syncthing_folder
+      check_mode: false
+
+    - name: Add backup folder to Syncthing
+      ansible.builtin.uri:
+        url: "{{ backup_syncthing_url }}"
+        method: PUT
+        headers: "{{ backup_syncthing_headers }}"
+        body_format: json
+        body:
+          id: backup
+          label: Backup
+          path: /var/syncthing/backup
+          type: sendonly
+      when: backup_syncthing_folder.status == 404
+      changed_when: true
+
+    - name: Create backup service
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/backup.service
+        owner: root
+        group: root
+        mode: "0644"
+        content: |
+          [Unit]
+          Description=Back up Paperless and configs
+          RequiresMountsFor=/home/{{ ansible_user }}/ssd
+          Wants=network-online.target
+          After=network-online.target docker.service
+
+          [Service]
+          Type=oneshot
+          User={{ ansible_user }}
+          AmbientCapabilities=CAP_DAC_READ_SEARCH
+          EnvironmentFile={{ backup_dir }}/.env
+          ExecStart={{ backup_dir }}/backup.sh
+
+    - name: Create backup timer
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/backup.timer
+        owner: root
+        group: root
+        mode: "0644"
+        content: |
+          [Unit]
+          Description=Run the backup every night
+
+          [Timer]
+          OnCalendar=*-*-* 03:30
+          Persistent=true
+
+          [Install]
+          WantedBy=timers.target
+
+    - name: Start backup timer
+      ansible.builtin.systemd:
+        name: backup.timer
+        state: started
+        enabled: true
+        daemon_reload: true
